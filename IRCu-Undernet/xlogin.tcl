@@ -1,24 +1,38 @@
-
 # ============================================================
 # FFX PROJECTS
 # ============================================================
 # Script      : XLogin Standard Edition
+# Filename    : xlogin.tcl
 # Author      : FireFoX
-# Project     : FFX Projects
+# Maintainer  : FFX Projects
 # Version     : 2.0.0
-# Released    : December 2026
+# Date        : December 2026
+# License     : MIT
+# SPDX-License-Identifier: MIT
+# Copyright   : (c) 2026 FireFoX - FFX Projects
 # Website     : https://ffxprojects.site
-# GitHub      : https://github.com/FFXProjects
+# GitHub      : https://github.com/FFXProjects/Eggdrop-TCLs
+# IRC History : https://irchistory.eu
 # Target      : Eggdrop 1.10.x / Tcl 8.6+
 # ============================================================
 #
 # Automatic GNUWorld X authentication for Eggdrop.
-# This edition does not perform IRC Operator authentication.
+#
+# Standard Edition - Without IRC Operator Authentication.
+#
+# Configure the script using the START CONFIGURATION section.
+#
+# Distributed under the MIT License.
+# See the accompanying LICENSE file for full license terms.
+#
+# Preserving the past, building the future.
 #
 # ============================================================
 
 namespace eval ::ffx::xlogin {
-
+ if {[info exists variant] && $variant ne "standard"} {
+        error "FFX XLogin: Load only one edition per bot."
+    }
     # ========================================================
     # START CONFIGURATION
     # ========================================================

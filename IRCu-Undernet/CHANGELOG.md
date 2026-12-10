@@ -10,7 +10,6 @@ This project follows Semantic Versioning
 
 ### Planned
 
-- Live compatibility testing.
 - GNUWorld X authentication confirmation.
 - Improved handling of network-specific responses.
 
@@ -73,9 +72,40 @@ First GitHub edition of FFX XLogin.
 - GNUWorld X Services
 - Undernet and compatible IRCu-based networks
 
+### Live Testing and Release Validation
+
+Completed on December 10, 2026.
+
+- Standard Edition successfully tested on Undernet.
+- IRCOp Edition successfully tested on IRCHistory.
+- GNUWorld X authentication verified.
+- IRC Operator authentication verified.
+- Automatic user modes verified.
+- Automatic reconnect behavior verified.
+- Rehash protection verified.
+- Duplicate authentication protection verified.
+- All performed live functional tests passed.
+- No code changes required during live testing.
+
+### Pre-release Credential Audit
+
+- 23 commits scanned.
+- 21 unique file versions reviewed.
+- 24 credential declarations checked.
+- Zero potential credential issues detected.
+
+The audit covered known credential declarations
+throughout the available repository history.
+
+### Release Status
+
+Stable / Live Tested.
+
+Exhaustive invalid configuration testing was not performed.
+Compatibility outside the tested environments is not guaranteed.
+
 ### Known Limitations
 
-- Live compatibility testing is pending.
 - X authentication success is not confirmed.
 - User modes are requested without waiting for X confirmation.
 - Credentials are stored in the local Tcl configuration

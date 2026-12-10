@@ -21,7 +21,7 @@ The FFX Eggdrop TCL Collection is dedicated to preserving
 the legacy of IRC scripting while bringing classic scripts
 into modern Eggdrop environments.
 
-This repository includes:
+This repository focuses on:
 
 - Original FFX Projects scripts.
 - IRCu and Undernet-related utilities.
@@ -40,14 +40,14 @@ code quality, security, usability and compatibility.
 
 ### IRCu / Undernet / GNUWorld
 
-| Script | Version | Description | Status |
-|---|---|---|---|
-| [XLogin Standard](IRCu-Undernet/XLogin/xlogin.tcl) | 2.0.0 | Automatic GNUWorld X authentication | Testing |
-| [XLogin OPER](IRCu-Undernet/XLogin/xlogin-oper.tcl) | 2.0.0 | Automatic X and IRC Operator authentication | Testing |
+| Script | Version | Description | Status | License |
+|---|---|---|---|---|
+| [XLogin Standard](IRCu-Undernet/xlogin.tcl) | 2.0.0 | Automatic GNUWorld X authentication | Testing | MIT |
+| [XLogin IRCOp](IRCu-Undernet/xlogin-ircop.tcl) | 2.0.0 | Automatic X and IRC Operator authentication | Testing | MIT |
 
-[XLogin Documentation](IRCu-Undernet/XLogin/README.md)
-
-[XLogin Changelog](IRCu-Undernet/XLogin/CHANGELOG.md)
+- [Documentation](IRCu-Undernet/README.md)
+- [Changelog](IRCu-Undernet/CHANGELOG.md)
+- [License](IRCu-Undernet/LICENSE)
 
 ### General Eggdrop Scripts
 
@@ -104,7 +104,7 @@ In general:
 2. Place it in your Eggdrop scripts directory.
 3. Edit its configuration section.
 4. Add the source command to eggdrop.conf.
-5. Restart or rehash your Eggdrop as documented.
+5. Restart or rehash Eggdrop as documented.
 
 Always read the individual script documentation
 before installation.
@@ -116,8 +116,10 @@ before installation.
 Never publish configured scripts containing real
 passwords, tokens or other sensitive information.
 
-Use encrypted IRC connections whenever possible
-and grant bots only the permissions they require.
+Use encrypted IRC connections with certificate
+verification whenever possible.
+
+Grant bots only the permissions they require.
 
 Scripts marked as Testing have not yet completed
 live compatibility testing.
@@ -135,7 +137,7 @@ For modernized third-party scripts:
 - Original copyright notices are retained.
 - Original licensing terms are respected.
 - Modifications are documented.
-- Redistribution is subject to the applicable permissions.
+- Redistribution is subject to applicable permissions.
 
 The modernization of a script does not imply
 ownership of its original source code.
@@ -174,11 +176,15 @@ Independent Developer & IRC Enthusiast
 
 ## License
 
-Licensing information is provided individually
-for each script where applicable.
+The FFX XLogin scripts are released under the MIT License.
 
-Original third-party licensing terms remain in effect.
-Licensing for original FFX scripts is currently pending.
+Licensing information is provided individually
+for each project.
+
+Third-party scripts remain subject to their original
+copyright and licensing terms.
+
+Copyright (c) 2026 FireFoX - FFX Projects.
 
 ---
 

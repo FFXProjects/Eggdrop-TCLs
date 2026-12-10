@@ -5,7 +5,8 @@
 ![Tcl](https://img.shields.io/badge/Tcl-8.6%2B-blue)
 ![Platform](https://img.shields.io/badge/Platform-IRC-green)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Testing-yellow)
+![Status](https://img.shields.io/badge/Status-Stable-brightgreen)
+![Live Tested](https://img.shields.io/badge/Live%20Testing-Passed-brightgreen)
 
 Automatic GNUWorld X authentication for Eggdrop bots
 running on Undernet and compatible IRCu-based networks.
@@ -257,7 +258,58 @@ distribution.
 | IRC Network | Undernet / compatible networks |
 | IRC Daemon | IRCu / compatible implementations |
 
-Live compatibility testing is pending for this release.
+---
+
+## Live Testing Results
+
+**Testing date:** December 10, 2026  
+**Release:** v2.0.0  
+**Release status:** Stable / Live Tested
+
+Both editions have been successfully tested on live
+IRC networks using Eggdrop bots.
+
+| Test | Standard Edition | IRCOp Edition |
+|---|---|---|
+| Testing Network | Undernet | IRCHistory |
+| Script Loading | PASS | PASS |
+| Integrated Configuration | PASS | PASS |
+| GNUWorld X Authentication | PASS | PASS |
+| User Mode +w | PASS | PASS |
+| User Mode +x | PASS | PASS |
+| IRC Operator Authentication | N/A | PASS |
+| User Mode +o | N/A | PASS |
+| Automatic Reconnect | PASS | PASS |
+| Rehash Protection | PASS | PASS |
+| Duplicate Authentication Protection | PASS | PASS |
+
+All performed live functional tests passed.
+
+No code modifications were required during live testing.
+
+Invalid configuration scenarios and compatibility with
+other IRC daemon implementations have not been
+exhaustively tested.
+
+### Repository Security Review
+
+A targeted pre-release repository audit was completed.
+
+- Commits scanned: 23
+- Unique file versions reviewed: 21
+- Credential declarations checked: 24
+- Potential credential issues detected: 0
+
+No actual credentials were identified in the checked
+configuration declarations.
+
+This was a targeted credential audit, not a comprehensive
+security certification.
+
+### Release Assessment
+
+FFX XLogin v2.0.0 is considered stable for the tested
+IRC environments and configurations.
 
 ---
 

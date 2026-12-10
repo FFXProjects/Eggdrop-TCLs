@@ -1,22 +1,34 @@
-
 # ============================================================
 # FFX PROJECTS
 # ============================================================
-# Script      : XLogin OPER Edition
+# Script      : XLogin IRCOp Edition
+# Filename    : xlogin-ircop.tcl
 # Author      : FireFoX
-# Project     : FFX Projects
+# Maintainer  : FFX Projects
 # Version     : 2.0.0
-# Released    : December 2026
+# Date        : December 2026
+# License     : MIT
+# SPDX-License-Identifier: MIT
+# Copyright   : (c) 2026 FireFoX - FFX Projects
 # Website     : https://ffxprojects.site
-# GitHub      : https://github.com/FFXProjects
+# GitHub      : https://github.com/FFXProjects/Eggdrop-TCLs
+# IRC History : https://irchistory.eu
 # Target      : Eggdrop 1.10.x / Tcl 8.6+
 # ============================================================
 #
 # Automatic GNUWorld X authentication and IRC Operator login
 # for Eggdrop bots running on IRCu-based networks.
 #
+# IRCOp Edition - Requires an authorized IRC Operator account.
+#
+# Configure the script using the START CONFIGURATION section.
+#
+# Distributed under the MIT License.
+# See the accompanying LICENSE file for full license terms.
+#
+# Preserving the past, building the future.
+#
 # ============================================================
-
 namespace eval ::ffx::xlogin {
 
     if {[info exists variant] && $variant ne "oper"} {
@@ -294,7 +306,7 @@ foreach {type mask callback} {
 # Script Initialization
 # ============================================================
 
-putlog "FFX Projects: XLogin OPER v2.0.0 Loaded."
+putlog "FFX Projects: XLogin IRCOp v2.0.0 Loaded."
 
 # ============================================================
 # END OF SCRIPT

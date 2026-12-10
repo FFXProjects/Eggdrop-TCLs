@@ -1,205 +1,117 @@
-
-# FFX GiveOP v2.0.0
+# FFX GiveOP & TakeOP v2.0.0
 
 ![Version](https://img.shields.io/badge/Version-2.0.0-orange)
 ![Eggdrop](https://img.shields.io/badge/Eggdrop-1.10.x-blue)
 ![Tcl](https://img.shields.io/badge/Tcl-8.6%2B-blue)
-![Status](https://img.shields.io/badge/Status-Live%20Tested-brightgreen)
 ![Permission](https://img.shields.io/badge/Required%20Flag-%2BM-orange)
+![Status](https://img.shields.io/badge/Status-Live%20Tested-brightgreen)
 ![License](https://img.shields.io/badge/License-Pending-yellow)
 
-## Multi-Channel Operator Management
+Multi-channel IRC operator management in one Eggdrop Tcl script.
 
-FFX GiveOP is an Eggdrop Tcl script designed to simplify
-operator management across multiple IRC channels through
-a single command.
-
-Developed by **George (aka FireFoX)**.
-
-Maintained by **FFX Projects | IRCHistory.eu**.
-
-Acknowledgments: **Desolator**.
+**Developer:** George (aka FireFoX)  
+**Acknowledgments:** Desolator  
+**Maintainer:** FFX Projects | IRCHistory.eu
 
 > Preserving the past, building the future.
 
----
+## Commands
+
+| Command | Action | Default global flag |
+|---|---|---|
+| `!giveop nickname #channel1 #channel2 ...` | Queue `+o` | `+M` |
+| `!takeop nickname #channel1 #channel2 ...` | Queue `-o` | `+M` |
+
+Both commands are accepted only in the configured control channel (`#rmmbotlot` by default). A single file, `giveop.tcl`, provides both commands.
 
 ## Features
 
-- Multi-channel operator management.
-- No hardcoded limit on target channel count.
-- Configurable bot control channel.
-- Configurable global Eggdrop permission flag.
-- Support for FFX permission flags M and N.
-- Private access denied notifications.
-- Duplicate channel detection using IRC case mapping.
-- Configured channel validation.
-- Bot channel presence validation.
-- Bot operator status validation.
-- Target user presence validation.
-- Existing operator status detection.
-- Optional target user notifications.
-- Input and configuration validation.
-- Native Eggdrop mode queue.
-- IRC color-coded responses.
-- Bold nickname and channel formatting.
-- Operation result summary.
-- Optional partyline activity logging.
-- Rehash-safe command bindings.
-- Migration support for known legacy GiveOP bindings.
-- No additional Tcl package dependencies.
-
----
+- Dynamic channel lists, without a hardcoded channel count.
+- Shared global permission checks using Eggdrop custom flag M or N.
+- Configurable control channel and separate command triggers.
+- Private access denied NOTICE; silent outside the control channel.
+- IRC case-mapped duplicate channel detection and configured channel spelling.
+- Validation of channel configuration, bot presence, bot operator status and target presence.
+- Skip users who already have the requested operator state.
+- Optional absent-target notifications for GiveOP only.
+- Native Eggdrop mode queue via `pushmode`.
+- Color-coded replies, bold target names and channel names, and a result summary.
+- Optional partyline audit logging.
+- Rehash-safe bindings and migration of known previous GiveOP bindings.
+- Input and configuration validation; no additional Tcl package dependencies.
 
 ## Requirements
 
-- Eggdrop 1.10.x (target version).
-- Tcl 8.6 or newer (target version).
-- An IRC connection.
-- Configured Eggdrop channels.
-- Operator status for the bot in the target channels.
-- An authorized Eggdrop user account.
+- Eggdrop 1.10.x and Tcl 8.6+ (compatibility targets).
+- Configured IRC channels and an authorized Eggdrop account.
+- Bot present and opped in each target channel.
 
----
+## Installation and Upgrade
 
-## Installation
-
-1. Place giveop.tcl in your Eggdrop scripts directory.
-2. Open the file using a text editor.
-3. Locate the START CONFIGURATION section.
-4. Configure the control channel and permission flag.
-5. Save the file.
-6. Add the following line to eggdrop.conf:
+1. Back up the existing script outside the scripts directory.
+2. Replace `scripts/giveop.tcl` with the new file.
+3. Review the integrated configuration section.
+4. Ensure the following line is present exactly once in `eggdrop.conf`:
 
 ```tcl
 source scripts/giveop.tcl
 ```
 
-7. Rehash or restart your Eggdrop bot.
-
-Expected partyline output:
-
-```text
-FFX Projects: GiveOP v2.0.0 Loaded.
-FFX GiveOP: Control channel: #rmmbotlot
-FFX GiveOP: Required flag: +M
-```
-
----
+5. Rehash or restart Eggdrop. There is no separate `takeop.tcl` to load.
+6. Ensure that no other script binds the same command triggers.
 
 ## Configuration
 
-All configuration options are integrated into the script.
+Edit only the section between START CONFIGURATION and END CONFIGURATION.
 
 ```tcl
 variable settings [dict create \
     control_channel {#rmmbotlot} \
     trigger {!giveop} \
+    take_trigger {!takeop} \
     permission M \
     notify_denied 1 \
     notify_target 1 \
     logging 1]
 ```
 
-### Configuration Reference
-
-| Parameter | Default | Description |
+| Setting | Default | Description |
 |---|---|---|
-| control_channel | #rmmbotlot | Channel where commands are accepted |
-| trigger | !giveop | Public command trigger |
-| permission | M | Required global Eggdrop flag |
-| notify_denied | 1 | Send private access denied notices |
-| notify_target | 1 | Notify absent target users |
-| logging | 1 | Enable partyline activity logging |
+| control_channel | #rmmbotlot | Channel where both commands are accepted |
+| trigger | !giveop | Grant operator command |
+| take_trigger | !takeop | Remove operator command |
+| permission | M | Global Eggdrop flag, uppercase M or N; shared by both commands |
+| notify_denied | 1 | Private access denied NOTICE |
+| notify_target | 1 | Notify absent target on GiveOP only |
+| logging | 1 | Partyline activity logging |
 
-Boolean options accept 1 (enabled) or 0 (disabled).
+Boolean settings accept 0 or 1. The two command triggers must be different.
 
-The permission option accepts uppercase M or N.
+## FFX Unified Permissions
 
----
-
-## FFX Unified Permission System
-
-FFX Projects uses the native custom user flags
-provided by Eggdrop.
-
-| Global Flag | Description |
-|---|---|
-| +M | Access to designated FFX commands |
-| +N | Access to designated FFX commands |
-| +MN | Access to both permission groups |
-
-The two flags are independent.
-
-Each FFX script defines its required permission
-in its configuration section.
-
-GiveOP requires global flag +M by default.
-
-### Grant Permission
-
-From the Eggdrop partyline:
+The custom global Eggdrop flags `+M` and `+N` are independent. `+MN` grants both. Each script specifies which flag it requires. GiveOP and TakeOP share the same flag, `+M` by default.
 
 ```text
 .chattr username +M
-```
-
-### Revoke Permission
-
-```text
 .chattr username -M
-```
-
-### View User Flags
-
-```text
 .chattr username
 ```
 
-Use the Eggdrop account handle, not necessarily
-the current IRC nickname.
+Use the Eggdrop account handle rather than the current IRC nickname. The script relies on Eggdrop account recognition and configured hostmask matching. Grant access only to trusted users.
 
-No external account database is required.
+## Usage Examples
 
----
-
-## Command Syntax
-
-```text
-!giveop nickname #channel1 #channel2 ...
-```
-
-### Single Channel
-
-```text
-!giveop George #IRC
-```
-
-### Multiple Channels
+In the configured control channel:
 
 ```text
 !giveop George #IRC #Lobby #Help
+!takeop George #IRC #Lobby #Help
+!takeop George #chan1 #chan2 #chan3 #chan4 #chan5
 ```
 
-### Extended Channel List
+Duplicate target channels are processed once. Normal IRC message-length and queue limits apply.
 
-```text
-!giveop George #chan1 #chan2 #chan3 #chan4 #chan5
-```
-
-The script does not impose a fixed channel count.
-
-Normal IRC message length, Eggdrop queue behavior
-and server restrictions still apply.
-
-Commands are accepted only in the configured
-bot control channel.
-
----
-
-## Example Responses
-
-### Successful Request
+### Grant operator status
 
 ```text
 [GiveOP] +o queued for George in #IRC.
@@ -207,171 +119,71 @@ bot control channel.
 [GiveOP] Completed: 2 queued, 0 skipped.
 ```
 
-### Already an Operator
+### Remove operator status
 
 ```text
-[GiveOP] George is already an operator in #IRC.
-[GiveOP] Completed: 0 queued, 1 skipped.
+[TakeOP] -o queued for George in #IRC.
+[TakeOP] George is not an operator in #Lobby.
+[TakeOP] Completed: 1 queued, 1 skipped.
 ```
 
-### Unknown Channel
+### Access denied
 
 ```text
-[GiveOP] #Unknown is not a configured channel.
-[GiveOP] Completed: 0 queued, 1 skipped.
+[TakeOP] Access denied. You do not have permission to use this command.
 ```
 
-### Missing Bot Operator Status
+The notice is private when enabled. No mode is queued. Commands outside the control channel are silently ignored.
 
-```text
-[GiveOP] I do not have operator status in #Help.
-[GiveOP] Completed: 0 queued, 1 skipped.
-```
+### Other checks
 
-### Target User Not Present
-
-```text
-[GiveOP] George is not in #Lobby.
-[GiveOP] Completed: 0 queued, 1 skipped.
-```
-
-### Access Denied
-
-Sent privately through IRC NOTICE when enabled:
-
-```text
-[GiveOP] Access denied. You do not have permission to use this command.
-```
-
-Commands issued outside the configured control
-channel are silently ignored.
-
----
+Unconfigured channels, absent bot, missing bot operator status and absent target users are skipped. GiveOP skips already-opped users; TakeOP skips users who are not operators. When an absent target is encountered, only GiveOP may send the optional join reminder.
 
 ## IRC Color Standards
 
-| Response Type | IRC Color Code | Color |
-|---|---|---|
-| Success | 09 | Light Green |
-| Error | 04 | Red |
-| Warning | 07 | Orange |
-| Information | 10 | Cyan |
-| Access Denied | 04 | Red |
+| Response | IRC color code |
+|---|---|
+| Success | 09 (light green) |
+| Error / access denied | 04 (red) |
+| Warning | 07 (orange) |
+| Information | 10 (teal / cyan, client-dependent) |
 
-Successful mode requests also highlight the target
-nickname and channel using IRC bold formatting.
+Successful queued requests display the target nickname and channel in bold. Colors may vary by IRC client.
 
-Actual colors may vary depending on the IRC client.
+## Security and Limitations
 
----
-
-## Security
-
-GiveOP checks the recognized Eggdrop account and
-its required global user flag before processing
-operator requests.
-
-Only trusted users should receive the required flag.
-
-Permission is based on Eggdrop account recognition,
-including its configured hostmask matching.
-
-The script validates channel names and target nicknames
-before requesting mode changes.
-
-The bot must already have operator status in every
-target channel.
-
-GiveOP does not bypass IRC server or channel restrictions.
-
----
+- The bot must have operator status in each destination. Neither command bypasses server permissions or channel restrictions.
+- Authorized users can request removal of operator status from any present opped nickname, including the bot itself. Grant permission with care.
+- Queued mode requests do not confirm server application; automatic channel policies may later reverse a change.
+- Target NOTICE delivery is not confirmed.
+- Large requests may produce multiple IRC responses.
+- Compatibility beyond the tested environments is not guaranteed.
 
 ## Testing
 
-Testing date: December 10, 2026.
+December 10, 2026: earlier GiveOP development versions were exercised on IRCHistory (Nemesis, Eggdrop/IRCu), including multi-channel processing, permission checks, duplicate handling, control-channel restriction, rehash and IRC colors. The preceding implementation was live-tested with up to three channels. Not every earlier test was independently repeated on the final color edition.
 
-Live environment:
+The development test report records 21 passing local Tcl mock checks for the combined GiveOP/TakeOP implementation, including five-channel give/take, mixed results, already-opped/not-opped handling, absent targets, duplicate detection, access denial, unknown accounts, control-channel restriction, unsafe input, color formatting, migration, rehash and configurable flags.
 
-- Network: IRCHistory.
-- IRC daemon: IRCu.
-- Bot: Nemesis.
-- Platform: Eggdrop.
+The operator confirmed successful live operation of `!takeop` on December 10, 2026, following the earlier successful GiveOP tests. The combined edition is therefore marked Live Tested for the reported basic functionality. Not all permission, rehash and edge-case tests were repeated on the combined edition. The reported mock tests do not establish actual server mode changes or complete runtime compatibility.
 
-The development versions were successfully tested for:
+## Documentation and Credits
 
-- Script loading.
-- Single-channel requests.
-- Multiple-channel requests.
-- Duplicate channel detection.
-- Existing operator status detection.
-- Invalid channel handling.
-- Missing target handling.
-- Missing bot operator status.
-- Global permission protection.
-- Private access denied notices.
-- Control channel restriction.
-- Rehash behavior.
+- [Changelog](CHANGELOG.md)
+- [Credits](CREDITS.md)
+- [Licensing status](LICENSE)
 
-The final implementation was successfully exercised
-with three target channels on IRCHistory.
-
-IRC color formatting was also verified by the operator.
-
-The earlier local mock testing included five target
-channels.
-
-Not every earlier live test was independently repeated
-against the final color-formatted implementation.
-
----
-
-## Known Limitations
-
-- Queued mode requests are not confirmation that the
-  IRC server has applied the requested modes.
-- Live testing with more than three channels has not
-  been performed.
-- Target notifications are not delivery-confirmed.
-- Compatibility outside tested environments is not
-  guaranteed.
-- Large requests may produce multiple IRC responses.
-
----
-
-## Version History
-
-See [CHANGELOG.md](CHANGELOG.md).
-
----
-
-## Credits
-
-**Developer:** George (aka FireFoX)
-
-**Acknowledgments:** Desolator
-
-**Maintainer:** FFX Projects
-
-See [CREDITS.md](CREDITS.md) for additional information.
-
----
+Developer: George (aka FireFoX). Acknowledgments: Desolator.
 
 ## Official Websites
 
 - Project: https://irchistory.eu
-- Development: https://ffxprojects.site
+- Developer: https://ffxprojects.site
 - GitHub: https://github.com/FFXProjects/Eggdrop-TCLs
-
----
 
 ## License
 
-Licensing is pending.
-
-This version has not yet been cleared for public
-distribution.
-
-See [LICENSE](LICENSE) for the current licensing status.
+Pending — not cleared for public distribution. This package is for local development and testing only; no public distribution license is granted.
 
 ---
 

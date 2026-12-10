@@ -1,1 +1,69 @@
+# ============================================================
+# FFX PROJECTS - Eggdrop TCL Collection
+# Git Ignore Configuration
+# ============================================================
 
+# Private configuration and credentials
+.env
+.env.*
+*.local
+*.local.tcl
+*.private
+*.private.tcl
+*.secret
+secrets/
+private/
+credentials/
+
+# Eggdrop runtime files
+*.user
+*.user.*
+*.chan
+*.chan.*
+*.pid
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+tmp/
+temp/
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Archives and release packages
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Testing and development
+tests/private/
+tests/output/
+coverage/
+
+# ============================================================
+# END OF FILE
+# ============================================================

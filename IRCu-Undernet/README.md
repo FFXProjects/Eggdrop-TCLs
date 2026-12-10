@@ -4,6 +4,7 @@
 ![Eggdrop](https://img.shields.io/badge/Eggdrop-1.10.x-blue)
 ![Tcl](https://img.shields.io/badge/Tcl-8.6%2B-blue)
 ![Platform](https://img.shields.io/badge/Platform-IRC-green)
+![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Testing-yellow)
 
 Automatic GNUWorld X authentication for Eggdrop bots
@@ -17,7 +18,7 @@ Developed by **FireFoX — FFX Projects**.
 
 ## Available Editions
 
-| Feature | Standard | OPER |
+| Feature | Standard | IRCOp |
 |---|---|---|
 | Automatic GNUWorld X Login | Yes | Yes |
 | Automatic IRC Operator Login | No | Yes |
@@ -39,9 +40,9 @@ File: [xlogin.tcl](xlogin.tcl)
 Designed for regular Eggdrop bots that require automatic
 authentication with GNUWorld X services.
 
-### OPER Edition
+### IRCOp Edition
 
-File: [xlogin-oper.tcl](xlogin-oper.tcl)
+File: [xlogin-ircop.tcl](xlogin-ircop.tcl)
 
 Designed for authorized Eggdrop bots with an IRC Operator
 account configured on the IRC server.
@@ -54,9 +55,9 @@ account configured on the IRC server.
 
 - Eggdrop 1.10.x (target version)
 - Tcl 8.6 or newer (target version)
-- An IRC network running compatible GNUWorld X services
+- A compatible GNUWorld X Service
 - A valid X Service account
-- A valid O:Line for the OPER Edition only
+- A valid O:Line for the IRCOp Edition only
 
 No additional Tcl packages are required.
 
@@ -79,10 +80,10 @@ No additional Tcl packages are required.
 source scripts/xlogin.tcl
 ```
 
-### OPER Edition
+### IRCOp Edition
 
 ```tcl
-source scripts/xlogin-oper.tcl
+source scripts/xlogin-ircop.tcl
 ```
 
 Do not load both editions simultaneously.
@@ -109,7 +110,7 @@ variable password {YOUR_PASSWORD}
 variable modes {+wx}
 ```
 
-### OPER Configuration
+### IRCOp Configuration
 
 ```tcl
 variable network {Undernet}
@@ -130,14 +131,14 @@ variable operpassword {YOUR_OPERPASSWORD}
 | service | GNUWorld X Service address |
 | username | X Service account username |
 | password | X Service account password |
-| modes | User modes requested after the login command |
+| modes | Automatic user modes |
 | opername | IRC Operator account name |
 | operpassword | IRC Operator account password |
 
 The network name must match the network configured
 in Eggdrop.
 
-The OPER parameters are available only in the OPER Edition.
+The OPER parameters are available only in the IRCOp Edition.
 
 To disable automatic user mode requests, use:
 
@@ -182,7 +183,7 @@ XLogin:
 3. Sends the GNUWorld X LOGIN command.
 4. Requests the configured user modes.
 5. Requests IRC Operator authentication, if using
-   the OPER Edition.
+   the IRCOp Edition.
 6. Resets its connection state upon disconnection.
 
 Authentication is requested once per connection.
@@ -197,7 +198,7 @@ response before requesting user modes or OPER.
 
 ## IRC Operator Response Detection
 
-The OPER Edition handles the following IRC numerics:
+The IRCOp Edition handles the following IRC numerics:
 
 | Numeric | Description |
 |---|---|
@@ -211,28 +212,6 @@ Other server-specific responses may not be recognized.
 
 ---
 
-## Example Partyline Output
-
-### Standard Edition
-
-```text
-FFX Projects: XLogin Standard v2.0.0 Loaded.
-FFX XLogin: Authentication requested.
-FFX XLogin: User modes requested (+wx).
-```
-
-### OPER Edition
-
-```text
-FFX Projects: XLogin OPER v2.0.0 Loaded.
-FFX XLogin: Authentication requested.
-FFX XLogin: User modes requested (+wx).
-FFX XLogin: IRC Operator authentication requested.
-FFX XLogin: IRC Operator authentication successful.
-```
-
----
-
 ## Security Recommendations
 
 - Use an encrypted IRC connection (TLS).
@@ -242,8 +221,7 @@ FFX XLogin: IRC Operator authentication successful.
 - Apply the principle of least privilege.
 - Restrict IRC Operator permissions.
 - Avoid raw outgoing IRC logging that may expose passwords.
-- Protect your configured Tcl files with restrictive
-  filesystem permissions.
+- Protect configured Tcl files with restrictive permissions.
 
 Example Linux permissions:
 
@@ -251,10 +229,10 @@ Example Linux permissions:
 chmod 600 scripts/xlogin.tcl
 ```
 
-Or, for the OPER Edition:
+For the IRCOp Edition:
 
 ```bash
-chmod 600 scripts/xlogin-oper.tcl
+chmod 600 scripts/xlogin-ircop.tcl
 ```
 
 Ensure that the Eggdrop runtime user owns or can read
@@ -285,18 +263,8 @@ Live compatibility testing is pending for this release.
 
 ## Version History
 
-### Version 2.0.0 - December 2026
-
-- First GitHub edition.
-- Standard and OPER variants.
-- Integrated configuration section.
-- Namespace-based architecture.
-- Network and input validation.
-- Automatic reconnect support.
-- Duplicate authentication request protection.
-- Rehash-safe event bindings.
-- IRC Operator response detection.
-- Improved documentation and security recommendations.
+See [CHANGELOG.md](CHANGELOG.md) for a detailed
+version history.
 
 ---
 
@@ -326,9 +294,11 @@ or configuration examples.
 
 ## License
 
+This project is released under the MIT License.
+
 Copyright (c) 2026 FireFoX - FFX Projects.
 
-License selection is pending.
+See the [LICENSE](LICENSE) file for full details.
 
 ---
 

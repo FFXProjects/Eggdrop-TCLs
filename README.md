@@ -40,10 +40,13 @@ code quality, security, usability and compatibility.
 
 ### IRCu / Undernet / GNUWorld
 
+
+
 | Script | Version | Description | Status | License |
 |---|---|---|---|---|
-| [XLogin Standard](IRCu-Undernet/xlogin.tcl) | 2.0.0 | Automatic GNUWorld X authentication | Testing | MIT |
-| [XLogin IRCOp](IRCu-Undernet/xlogin-ircop.tcl) | 2.0.0 | Automatic X and IRC Operator authentication | Testing | MIT |
+| [XLogin Standard](IRCu-Undernet/xlogin.tcl) | 2.0.0 | Automatic GNUWorld X authentication | Stable / Live Tested | MIT |
+| [XLogin IRCOp](IRCu-Undernet/xlogin-ircop.tcl) | 2.0.0 | Automatic X and IRC Operator authentication | Stable / Live Tested | MIT |
+
 
 - [Documentation](IRCu-Undernet/README.md)
 - [Changelog](IRCu-Undernet/CHANGELOG.md)

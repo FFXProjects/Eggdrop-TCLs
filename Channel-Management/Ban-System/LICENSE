@@ -1,0 +1,98 @@
+FFX BAN SYSTEM
+Copyright and Distribution Notice
+
+FFX Projects | IRCHistory.eu
+
+Eggdrop Tcl Version: 2.0.0
+mIRC Addon Version: 1.0.0
+
+------------------------------------------------------------
+COPYRIGHT AND ATTRIBUTION
+------------------------------------------------------------
+
+Original GlobalBan and ChannelBan implementations:
+rmm (circa 2002-2003)
+
+Subsequent GlobalBan contributions:
+Desolator
+
+Historical development and modifications:
+FireFoX (2005 onwards)
+
+Modern revision and companion mIRC addon:
+George (aka FireFoX) - 2026
+
+Project maintenance:
+FFX Projects
+
+All applicable rights remain with their respective
+copyright holders.
+
+------------------------------------------------------------
+LICENSING STATUS
+------------------------------------------------------------
+
+Public distribution clearance for the historical
+source code is currently pending.
+
+No open-source or public redistribution license
+is granted for FFX Ban System under this notice.
+
+The modernization of the original scripts does not
+constitute a transfer of ownership or copyright
+over historical contributions.
+
+This notice does not override any existing valid
+licenses or permissions granted by the respective
+copyright holders.
+
+------------------------------------------------------------
+PUBLIC DISTRIBUTION
+------------------------------------------------------------
+
+The historical source code and its modern derivative
+implementation are not currently approved by the
+project maintainer for public distribution.
+
+Publication of project documentation does not
+constitute authorization to distribute, reproduce,
+modify or sublicense the underlying source code,
+except where otherwise permitted by applicable law
+or existing valid permissions.
+
+A formal software license may be introduced once
+the necessary distribution rights have been clarified.
+
+------------------------------------------------------------
+DISCLAIMER
+------------------------------------------------------------
+
+To the extent permitted by applicable law, the
+software is provided without warranties, express
+or implied.
+
+No warranty of fitness for a particular purpose,
+reliability or compatibility is provided.
+
+------------------------------------------------------------
+CONTACT
+------------------------------------------------------------
+
+Maintainer: FFX Projects
+
+Developer Website:
+https://ffxprojects.site
+
+Project Website:
+https://irchistory.eu
+
+GitHub:
+https://github.com/FFXProjects
+
+------------------------------------------------------------
+
+Preserving the past, building the future.
+
+Where it all begun... IRC is still here.
+
+FFX PROJECTS | IRCHISTORY.EU - 2026

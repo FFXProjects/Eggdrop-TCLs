@@ -65,7 +65,7 @@ code quality, security, usability and compatibility.
 | Script | Version | Description | Required Flag | Status | License |
 |---|---|---|---|---|---|
 | [FFX GiveOP & TakeOP](Channel-Management/GiveOP/) | 2.0.0 | Multi-channel operator management | +M | Live Tested | Pending |
-| [FFX Ban System](Channel-Management/Ban-System/) | 2.0.0 | Unified Global and Channel Ban management | +M | Live Tested / Source Pending | Pending |
+| [FFX Ban System](Channel-Management/Ban-System/) | 2.0.0 | Unified Global and Channel Ban management | +M | Live Tested / Source Present | Pending |
 | [FFX mIRC Ban System](Channel-Management/Ban-System/) | 1.0.0 | Native mIRC Ban administration addon | +M via Eggdrop | Basic Live Integration Tested | Copyright Notice |
 
 ---
@@ -137,6 +137,20 @@ a single modern Tcl implementation.
 Global bans apply to channels managed by the
 Eggdrop bot. They are not IRC network-wide
 G-Lines or K-Lines.
+
+##### Components
+
+| Component | Version | File |
+|---|---|---|
+| FFX Ban System — Eggdrop Tcl | 2.0.0 | [bansystem.tcl](Channel-Management/Ban-System/bansystem.tcl) |
+| FFX mIRC Ban System | 1.0.0 | [mIRC Addon](Channel-Management/Ban-System/FFX%20Ban%20System-mIRC%20Addon.mrc) |
+
+The Tcl implementation provides the core
+Ban System functionality.
+
+The companion mIRC addon is optional and
+provides a native graphical administration
+interface.
 
 ##### Project History
 
@@ -241,14 +255,14 @@ Combined help command: `!banhelp`
 Live IRC testing was performed on the
 IRCHistory IRC network in December 2026.
 
-Successful integration tests include:
-
-- Global and Channel conflict protection.
-- Channel Ban information and search.
-- Manual channel ban removal.
-- Global Ban regression.
-- Combined and Channel help commands.
-- Permission validation.
+| Integration Test | Result |
+|---|---|
+| Global and Channel conflict protection | PASS |
+| Channel Ban information and search | PASS |
+| Manual channel ban removal | PASS |
+| Global Ban regression | PASS |
+| Combined and Channel help commands | PASS |
+| Permission validation | PASS |
 
 The standalone Global Ban help command was
 verified indirectly through the combined help.
@@ -264,17 +278,24 @@ third-party WHOIS scripts is not guaranteed.
 - [Credits & Acknowledgments](Channel-Management/Ban-System/CREDITS.md)
 - [Licensing Status](Channel-Management/Ban-System/LICENSE)
 
-##### Availability
+##### Source Availability
 
-The FFX Ban System v2.0.0 Tcl implementation
-has completed the planned live integration tests.
+Both the Eggdrop Tcl implementation and the
+companion mIRC addon are present in this
+repository.
 
-Public distribution of `bansystem.tcl` remains
-pending clarification of historical source
-code distribution rights.
+- [Eggdrop Tcl — bansystem.tcl](Channel-Management/Ban-System/bansystem.tcl)
+- [Companion mIRC Addon](Channel-Management/Ban-System/FFX%20Ban%20System-mIRC%20Addon.mrc)
+- [Complete Project Directory](Channel-Management/Ban-System/)
 
-Project documentation and the companion
-mIRC addon are available in this repository.
+Public distribution clearance for the historical
+Tcl source code remains subject to clarification.
+
+Source availability does not constitute a grant
+of redistribution or modification rights.
+
+See the individual copyright and distribution
+notice for further information.
 
 ---
 
@@ -304,6 +325,10 @@ native mIRC dialog.
 The interface automatically switches between
 Global and Channel scope depending on the
 optional Channel field.
+
+Additional screenshots and context menu
+illustrations are available in the individual
+project documentation.
 
 ##### Features
 
@@ -353,9 +378,9 @@ The addon does not replace the Eggdrop Tcl
 implementation and cannot independently
 perform Ban System operations without it.
 
-The addon is available for viewing and download,
-but no open-source redistribution license is
-currently granted.
+The addon is present in this repository,
+but no open-source redistribution license
+is currently granted.
 
 Basic live integration testing has been completed.
 Not every combination of scope, duration and
@@ -385,7 +410,7 @@ Coming soon.
 
 | Project | Original Creator | Modern Revision | Status |
 |---|---|---|---|
-| [FFX Ban System](Channel-Management/Ban-System/) | rmm | 2026 — FireFoX | Live Tested / Source Pending |
+| [FFX Ban System](Channel-Management/Ban-System/) | rmm | 2026 — FireFoX | Live Tested / Source Present |
 
 Additional modernized legacy scripts will
 be introduced as the collection expands.
@@ -537,7 +562,10 @@ Eggdrop scripts to be installed and operational.
 | Stable | Considered stable within tested environments |
 | Released | Official public release available |
 | Pending | Licensing or release approval is pending |
-| Source Pending | Source code distribution is pending |
+| Source Present | Source file is present in the repository |
+
+Source availability, testing status and licensing
+status are independent.
 
 Live testing does not guarantee compatibility
 with every IRC network or Eggdrop configuration.
@@ -549,8 +577,8 @@ with every IRC network or Eggdrop configuration.
 | XLogin Standard | 2.0.0 | Stable / Live Tested | Public Release |
 | XLogin IRCOp | 2.0.0 | Stable / Live Tested | Public Release |
 | FFX GiveOP & TakeOP | 2.0.0 | Live Tested | Distribution Clearance Pending |
-| FFX Ban System | 2.0.0 | Live Tested | Documentation Available / Tcl Source Pending |
-| FFX mIRC Ban System | 1.0.0 | Basic Live Integration Tested | Addon Available |
+| FFX Ban System | 2.0.0 | Live Tested | Source Present / Distribution Clearance Pending |
+| FFX mIRC Ban System | 1.0.0 | Basic Live Integration Tested | Addon Present |
 
 ---
 
@@ -705,12 +733,18 @@ are licensed under the MIT License.
 The FFX GiveOP & TakeOP project is currently
 pending public distribution clearance.
 
-Public distribution clearance for the historical
-FFX Ban System Tcl implementation is also pending.
+The FFX Ban System Tcl implementation and
+companion mIRC addon are present in this repository.
 
-The companion FFX mIRC Ban System addon is
-available in this repository under its current
-copyright and distribution notice.
+Public distribution clearance for the historical
+FFX Ban System Tcl implementation remains pending.
+
+The availability of source files does not establish
+that all historical copyright permissions have
+been secured.
+
+No open-source license is currently granted
+for the FFX Ban System under its copyright notice.
 
 No repository-wide license is implied.
 

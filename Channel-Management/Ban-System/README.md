@@ -7,6 +7,7 @@
 ![Eggdrop](https://img.shields.io/badge/Eggdrop-1.10.x-green)
 ![Status](https://img.shields.io/badge/Status-Live_Tested-brightgreen)
 ![Permission](https://img.shields.io/badge/Global_Flag-%2BM-orange)
+![Commands](https://img.shields.io/badge/Commands-19-blue)
 
 ### Preserving the past, building the future.
 
@@ -39,7 +40,7 @@ They are not IRC network-wide G-Lines or K-Lines.
 
 | Component | Version | Description |
 |---|---|---|
-| `bansystem.tcl` | 2.0.0 | Unified Eggdrop Ban Management System |
+| [bansystem.tcl](bansystem.tcl) | 2.0.0 | Unified Eggdrop Ban Management System |
 | [FFX Ban System-mIRC Addon.mrc](FFX%20Ban%20System-mIRC%20Addon.mrc) | 1.0.0 | Native mIRC Ban Management Addon |
 
 ---
@@ -87,7 +88,7 @@ The modernization introduced:
 - Extended ban functionality.
 - Improved protection mechanisms.
 - Native mIRC addon integration.
-- Extensive simulated and live testing.
+- Simulated and live integration testing.
 
 Special recognition goes to **rmm**, whose original work
 laid the foundation for this project.
@@ -156,16 +157,43 @@ to the evolution of the GlobalBan script.
 
 ### mIRC Addon
 
-- mIRC with native dialog and Remote Script support
+- mIRC for Windows
+- Native dialog and Remote Script support
 - Connection to the configured IRC server
 - Access to the configured control channel
 - FFX Ban System v2.0.0 installed on Eggdrop
 
 ---
 
+## Downloads
+
+| Component | Version | File |
+|---|---|---|
+| FFX Ban System — Eggdrop Tcl | 2.0.0 | [bansystem.tcl](bansystem.tcl) |
+| FFX mIRC Ban System | 1.0.0 | [FFX Ban System-mIRC Addon.mrc](FFX%20Ban%20System-mIRC%20Addon.mrc) |
+
+Both components have been exercised together on the
+IRCHistory IRC network.
+
+The Tcl implementation is the core component of the
+FFX Ban System.
+
+The companion mIRC addon is optional and provides
+a graphical administration interface.
+
+Source files are currently present in this repository.
+Their availability does not constitute a grant of
+redistribution or modification rights.
+
+Please review the applicable copyright and distribution
+notice before downloading, using or redistributing
+the source code.
+
+---
+
 ## Installation — Eggdrop
 
-1. Obtain the authorized copy of `bansystem.tcl`.
+1. Obtain an authorized copy of `bansystem.tcl`.
 2. Place the file in your Eggdrop scripts directory.
 3. Review the integrated configuration.
 4. Back up your existing configuration and banlists.
@@ -213,6 +241,12 @@ The configuration is located directly inside `bansystem.tcl`.
 | sticky_bans | 0 | Enable sticky bans |
 | list_page_size | 8 | Banlist entries per page |
 
+Review the configuration in the installed source file
+before deployment.
+
+Adjust the control channel and protection settings
+to match your own IRC network and Eggdrop environment.
+
 ---
 
 ## Permission Management
@@ -224,6 +258,12 @@ Example from the Eggdrop partyline:
 
 ```text
 .chattr Username +M
+```
+
+To remove the permission:
+
+```text
+.chattr Username -M
 ```
 
 | Permission | Access |
@@ -244,6 +284,11 @@ Unauthorized access is reported through a private NOTICE:
 ```text
 [BanSystem] Access denied. You do not have permission to use this command.
 ```
+
+No external account database is required.
+
+Permissions are managed through the native Eggdrop
+user account system.
 
 ---
 
@@ -284,6 +329,46 @@ Unauthorized access is reported through a private NOTICE:
 | `!banhelp` | Display Global and Channel Ban commands |
 
 **Total available commands: 19.**
+
+---
+
+## Command Syntax
+
+### Global Ban Syntax
+
+```text
+!agban target ?duration? reason
+!pgban target reason
+!anban nick ?duration? reason
+!pnban nick reason
+!aguban exact-mask
+!banreason exact-mask
+!gbanlist ?page?
+!gbansearch pattern ?page?
+!gbanhelp
+```
+
+### Channel Ban Syntax
+
+```text
+!acban #channel target ?duration? reason
+!pcban #channel target reason
+!cnban #channel nick ?duration? reason
+!pcnban #channel nick reason
+!acuban #channel exact-mask
+!cbanreason #channel exact-mask
+!cbanlist #channel ?page?
+!cbansearch #channel pattern ?page?
+!cbanhelp
+```
+
+### Combined Help
+
+```text
+!banhelp
+```
+
+Arguments enclosed in question marks are optional.
 
 ---
 
@@ -341,6 +426,15 @@ Unauthorized access is reported through a private NOTICE:
 !acuban #IRC Testnick!*@*
 ```
 
+### Explicit Hostname Interpretation
+
+The `host:` prefix can be used to force hostname
+interpretation when required.
+
+```text
+!agban host:example.net 30m Spamming
+```
+
 ---
 
 ## Ban Duration
@@ -364,6 +458,25 @@ Permanent bans are created through their dedicated
 permanent ban commands.
 
 A reason is required when creating a ban.
+
+### Temporary Ban Information
+
+Temporary ban information includes the remaining
+duration, administrator and reason.
+
+Example:
+
+```text
+[BanSystem] *!*@example.net | Remaining: 9 minutes 49 seconds | By: FireFoX | Reason: Testing global ban
+```
+
+### Permanent Ban Information
+
+Permanent bans are identified using:
+
+```text
+Duration: Permanent
+```
 
 ---
 
@@ -415,11 +528,18 @@ channel bans, not global bans or manually applied modes.
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
 ![Platform](https://img.shields.io/badge/Platform-mIRC-orange)
 ![Interface](https://img.shields.io/badge/Interface-Native_Dialog-green)
+![Status](https://img.shields.io/badge/Status-Basic_Live_Tested-brightgreen)
 
 The companion addon provides a unified native mIRC dialog
 for managing Global and Channel Bans.
 
 Developed by **George (aka FireFoX)** under FFX Projects.
+
+The addon communicates directly with the FFX Ban System
+installed on Eggdrop through the configured control channel.
+
+It does not replace the server-side Tcl implementation
+or bypass Eggdrop permission validation.
 
 ### Addon File
 
@@ -429,7 +549,7 @@ Developed by **George (aka FireFoX)** under FFX Projects.
 
 ### Installation
 
-1. Obtain the authorized copy of
+1. Obtain an authorized copy of
    `FFX Ban System-mIRC Addon.mrc`.
 2. Place it in your mIRC scripts directory.
 3. Unload any previous version of the addon.
@@ -479,6 +599,62 @@ to the administration dialog.
 - Show Banlist
 - Live ON / OFF
 - Close
+
+---
+
+## Screenshots & User Interface
+
+The FFX mIRC Ban System provides a native Windows
+administration dialog integrated directly into mIRC.
+
+### Global and Channel Ban Management
+
+| Global Ban Mode | Channel Ban Mode |
+|:---:|:---:|
+| ![Global Ban Dialog](screenshots/global-ban-dialog.png) | ![Channel Ban Dialog](screenshots/channel-ban-dialog.png) |
+
+The administration interface automatically switches
+between Global and Channel scope depending on the
+optional Channel field.
+
+### Integrated Context Menus
+
+| Nicklist Menu | Channel Menu |
+|:---:|:---:|
+| <img src="screenshots/nicklist-menu.png" width="300"> | <img src="screenshots/channel-menu.png" width="300"> |
+
+The addon integrates directly into the native mIRC
+context menus, providing quick access to the
+administration dialog and Global Banlist.
+
+### Ban Duration Options
+
+<p align="center">
+  <img src="screenshots/duration-options.png" width="500">
+</p>
+
+The duration selector provides:
+
+- Predefined temporary ban durations.
+- Permanent bans.
+- Custom duration support.
+- Scope-dependent default durations.
+- 24-hour default for Global Bans.
+- 4-hour default for Channel Bans.
+
+### Screenshot Information
+
+The dialog screenshots were captured from the actual
+mIRC addon running in a Windows environment.
+
+The context menu illustrations were edited using
+AI-assisted image editing to simplify the presentation
+and remove unrelated menu entries.
+
+These edited menu illustrations are not unmodified
+screenshots of the original mIRC interface.
+
+FFX mIRC Ban System v1.0.0 — December 2026.
 
 ---
 
@@ -560,6 +736,9 @@ The addon does not bypass Eggdrop permission checks.
 
 Live Mode should only be used by authorized administrators.
 
+Always verify the selected nickname, channel scope
+and ban duration before executing an administrative action.
+
 ---
 
 ## IRC Color Standards
@@ -576,6 +755,8 @@ All server-side responses use the `[BanSystem]` prefix.
 Technical enforcement information is recorded in
 the Eggdrop partyline rather than displayed as
 unnecessary public messages.
+
+Actual colors may vary depending on the IRC client.
 
 ---
 
@@ -602,6 +783,10 @@ Reported test coverage includes:
 - WHOIS timeout and quarantine management.
 - Rehash and disconnect handling.
 - Legacy binding management.
+
+These are previously reported development test results
+and have not been independently reproduced as part
+of this documentation update.
 
 ### Live IRC Testing
 
@@ -633,6 +818,18 @@ Successful live tests include:
 
 The standalone Global Ban help command was verified
 indirectly through the combined help command.
+
+### Live Testing Environment
+
+| Component | Environment |
+|---|---|
+| IRC Network | IRCHistory |
+| IRC Daemon | IRCu |
+| Eggdrop | 1.10.x |
+| Eggdrop Bot | Nemesis |
+| Operating System | Debian Linux |
+| Administration Client | mIRC for Windows |
+| Test Period | December 2026 |
 
 ### mIRC Integration Testing
 
@@ -673,6 +870,44 @@ all IRC network configurations is not guaranteed.
 - Use Preview Mode when testing addon configuration.
 - Keep backups before updating scripts.
 - Review ban scope before performing live actions.
+- Never publish configured scripts containing passwords,
+  authentication tokens or sensitive information.
+
+---
+
+## Known Limitations
+
+- Global bans apply to Eggdrop-managed channels,
+  not to the entire IRC network.
+- Conflict protection applies to identical banmasks.
+- Overlapping wildcard masks may not be detected.
+- Channel Banlist commands display internally stored
+  Channel Bans, not manually applied IRC modes.
+- Queued IRC mode changes do not guarantee server acceptance.
+- Host bans may affect multiple users sharing an IP address.
+- Third-party WHOIS scripts may require compatibility changes.
+- The mIRC addon requires a functioning Eggdrop implementation.
+- Compatibility with every IRC network is not guaranteed.
+
+---
+
+## Project Structure
+
+```text
+Ban-System/
+├── bansystem.tcl
+├── FFX Ban System-mIRC Addon.mrc
+├── README.md
+├── CHANGELOG.md
+├── CREDITS.md
+├── LICENSE
+└── screenshots/
+    ├── global-ban-dialog.png
+    ├── channel-ban-dialog.png
+    ├── nicklist-menu.png
+    ├── channel-menu.png
+    └── duration-options.png
+```
 
 ---
 
@@ -684,6 +919,21 @@ all IRC network configurations is not guaranteed.
 | [CHANGELOG.md](CHANGELOG.md) | Version history and development changes |
 | [CREDITS.md](CREDITS.md) | Historical contributors and acknowledgments |
 | [LICENSE](LICENSE) | Copyright and distribution notice |
+
+---
+
+## Version Information
+
+| Component | Version | Testing Status |
+|---|---|---|
+| FFX Ban System — Eggdrop Tcl | 2.0.0 | Live Tested |
+| FFX mIRC Ban System | 1.0.0 | Basic Live Integration Tested |
+
+The Tcl script and companion mIRC addon maintain
+independent version numbers.
+
+The official release status and applicable distribution
+terms are documented separately.
 
 ---
 
@@ -701,19 +951,52 @@ See [CREDITS.md](CREDITS.md) for further information.
 
 ---
 
+## Bug Reports & Suggestions
+
+Feedback, compatibility reports and feature
+suggestions are welcome.
+
+When reporting an issue, include where possible:
+
+- Component name.
+- Installed version.
+- Eggdrop version.
+- Tcl version.
+- mIRC version, where applicable.
+- IRC network or IRC daemon type.
+- Relevant error messages.
+- Steps required to reproduce the issue.
+
+Never include real credentials, authentication tokens
+or sensitive server information in submitted reports.
+
+[GitHub Issues](https://github.com/FFXProjects/Eggdrop-TCLs/issues)
+
+---
+
 ## License and Distribution
 
 The historical scripts contain contributions from
 multiple developers.
 
-Public distribution clearance for the historical
-Tcl code is currently pending.
+All applicable rights remain with their respective
+copyright holders.
 
-The companion mIRC addon is available for viewing
-through this repository.
+The Tcl implementation and companion mIRC addon are
+currently present in this repository.
+
+Public availability of the source code does not
+constitute confirmation that all historical
+distribution rights have been secured.
+
+Public distribution clearance for the historical
+Tcl code remains subject to clarification.
 
 No open-source or public redistribution license
 is granted under the current copyright notice.
+
+The modernization of the original scripts does not
+imply ownership of the historical source code.
 
 See [LICENSE](LICENSE) for licensing information.
 
@@ -723,7 +1006,18 @@ See [LICENSE](LICENSE) for licensing information.
 
 - Project Website: [IRCHistory.eu](https://irchistory.eu)
 - Developer Website: [FFX Projects](https://ffxprojects.site)
-- GitHub: [FFX Projects](https://github.com/FFXProjects)
+- GitHub Profile: [FFX Projects](https://github.com/FFXProjects)
+- GitHub Repository: [Eggdrop-TCLs](https://github.com/FFXProjects/Eggdrop-TCLs)
+
+---
+
+## Developer
+
+**George (aka FireFoX)**
+
+Independent Developer & IRC Enthusiast
+
+Founder of FFX Projects
 
 ---
 

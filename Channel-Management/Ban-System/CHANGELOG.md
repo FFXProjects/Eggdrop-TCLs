@@ -62,6 +62,8 @@ maintain independent version numbers.
 - Preserved the default Global Ban duration of 1440 minutes.
 - Preserved the default Channel Ban duration of 240 minutes.
 - Centralized shared functionality to reduce code duplication.
+- Modernized the legacy script architecture.
+- Revised existing functionality for modern Eggdrop environments.
 
 ### Fixed
 
@@ -94,15 +96,15 @@ maintain independent version numbers.
 
 | Global Command | Channel Command | Description |
 |---|---|---|
-| !agban | !acban | Temporary host ban |
-| !pgban | !pcban | Permanent host ban |
-| !anban | !cnban | Temporary nickname ban |
-| !pnban | !pcnban | Permanent nickname ban |
-| !aguban | !acuban | Remove ban |
-| !gbanlist | !cbanlist | Display banlist |
-| !gbansearch | !cbansearch | Search banlist |
-| !banreason | !cbanreason | Display ban information |
-| !gbanhelp | !cbanhelp | Command help |
+| `!agban` | `!acban` | Temporary host ban |
+| `!pgban` | `!pcban` | Permanent host ban |
+| `!anban` | `!cnban` | Temporary nickname ban |
+| `!pnban` | `!pcnban` | Permanent nickname ban |
+| `!aguban` | `!acuban` | Remove ban |
+| `!gbanlist` | `!cbanlist` | Display banlist |
+| `!gbansearch` | `!cbansearch` | Search banlist |
+| `!banreason` | `!cbanreason` | Display ban information |
+| `!gbanhelp` | `!cbanhelp` | Command help |
 
 Combined help command: `!banhelp`
 
@@ -258,12 +260,12 @@ the final documented integration tests.
 
 | Action | Global Scope | Channel Scope |
 |---|---|---|
-| Temporary Host Ban | !agban | !acban |
-| Permanent Host Ban | !pgban | !pcban |
-| Temporary Nickname Ban | !anban | !cnban |
-| Permanent Nickname Ban | !pnban | !pcnban |
-| Remove Ban | !aguban | !acuban |
-| Show Banlist | !gbanlist | !cbanlist |
+| Temporary Host Ban | `!agban` | `!acban` |
+| Permanent Host Ban | `!pgban` | `!pcban` |
+| Temporary Nickname Ban | `!anban` | `!cnban` |
+| Permanent Nickname Ban | `!pnban` | `!pcnban` |
+| Remove Ban | `!aguban` | `!acuban` |
+| Show Banlist | `!gbanlist` | `!cbanlist` |
 
 ### Testing
 
@@ -354,6 +356,9 @@ using AI-assisted image editing.
 - Updated project descriptions and repository topics.
 - Integrated the Ban System into the Channel Administration
   and Modernized Legacy Scripts collections.
+- Revised historical author and contributor attribution.
+- Updated credits to acknowledge Desolator & immortal.
+- Simplified historical references across project documentation.
 
 ### Project Structure
 
@@ -389,45 +394,35 @@ Ban-System/
 
 ---
 
-## Historical Development
+## Project Revival
 
-### 2005 Onwards
+Originally developed in the early 2000s, the scripts
+were maintained and enhanced by successive contributors.
 
-Further development and expansion by FireFoX.
+Rediscovered, revived and modernized in 2026
+by George (aka FireFoX) under FFX Projects.
 
-The original GlobalBan and ChannelBan scripts continued
-to evolve through modifications and additional features.
-
-### Subsequent Legacy Development
-
-GlobalBan modifications and enhancements by Desolator.
-
-The exact dates and attribution of individual historical
-features are not fully documented.
-
-### Circa 2002-2003 — Original Implementation
-
-Original GlobalBan and ChannelBan scripts created by rmm,
-according to the historical recollection of the project
-maintainer.
-
-The original implementations provided basic IRC ban
-management functionality and formed the foundation
-of the modern FFX Ban System.
-
-No verified historical version numbers are available.
+The modern revision introduces architectural improvements,
+enhanced functionality and compatibility with modern
+Eggdrop environments.
 
 ---
 
-## Contributors
+## Authors & Contributors
 
-- rmm — Original Creator and Coder
-- Desolator — Historical GlobalBan Contributor
-- FireFoX — Historical Development and Modifications
-- George (aka FireFoX) — Modern Revision and mIRC Addon
-- FFX Projects — Maintenance
+**Original Creator & Coder:**  
+rmm (circa 2002)
 
-See [CREDITS.md](CREDITS.md) for detailed attribution.
+**Historical Developers & Contributors:**  
+Desolator & immortal
+
+**Revision Coder & Current Maintainer:**  
+George (aka FireFoX) — 2026
+
+**Project Maintenance:**  
+FFX Projects
+
+See [CREDITS.md](CREDITS.md) for attribution.
 
 ---
 

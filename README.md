@@ -9,9 +9,7 @@
 
 ### Preserving the past, building the future.
 
-A collection of original, modernized and maintained
-Tcl scripts for Eggdrop IRC bots and companion
-mIRC administration utilities.
+A collection of original, modernized and maintained Tcl scripts for Eggdrop IRC bots and companion mIRC administration utilities.
 
 Developed and maintained by **George (aka FireFoX) — FFX Projects**.
 
@@ -21,9 +19,7 @@ Part of the **IRCHistory.eu** initiative.
 
 ## About This Project
 
-The FFX Eggdrop TCL Collection is dedicated to preserving
-the legacy of IRC scripting while bringing classic scripts
-into modern Eggdrop environments.
+The FFX Eggdrop TCL Collection is dedicated to preserving the legacy of IRC scripting while bringing classic scripts into modern Eggdrop environments.
 
 This repository focuses on:
 
@@ -37,8 +33,7 @@ This repository focuses on:
 - Modernized legacy scripts.
 - Security and automation utilities.
 
-Our goal is to preserve IRC history while improving
-code quality, security, usability and compatibility.
+Our goal is to preserve IRC history while improving code quality, security, usability and compatibility.
 
 ---
 
@@ -76,9 +71,7 @@ code quality, security, usability and compatibility.
 ![Status](https://img.shields.io/badge/Status-Live_Tested-brightgreen)
 ![Permission](https://img.shields.io/badge/Global_Flag-%2BM-orange)
 
-A unified channel operator management tool that allows
-authorized users to grant or remove operator status
-across multiple IRC channels using a single command.
+A unified channel operator management tool that allows authorized users to grant or remove operator status across multiple IRC channels using a single command.
 
 Features:
 
@@ -126,17 +119,11 @@ Public release and distribution clearance are pending.
 ![Permission](https://img.shields.io/badge/Global_Flag-%2BM-orange)
 ![Commands](https://img.shields.io/badge/Commands-19-blue)
 
-A unified Global and Channel Ban Management System
-for Eggdrop IRC bots, accompanied by a native mIRC
-administration addon.
+A unified Global and Channel Ban Management System for Eggdrop IRC bots, accompanied by a native mIRC administration addon.
 
-FFX Ban System combines the historical GlobalBan,
-ChannelBan and ChannelUnban functionality into
-a single modern Tcl implementation.
+FFX Ban System combines the historical GlobalBan, ChannelBan and ChannelUnban functionality into a single modern Tcl implementation.
 
-Global bans apply to channels managed by the
-Eggdrop bot. They are not IRC network-wide
-G-Lines or K-Lines.
+Global bans apply to channels managed by the Eggdrop bot. They are not IRC network-wide G-Lines or K-Lines.
 
 ##### Components
 
@@ -145,31 +132,15 @@ G-Lines or K-Lines.
 | FFX Ban System — Eggdrop Tcl | 2.0.0 | [bansystem.tcl](Channel-Management/Ban-System/bansystem.tcl) |
 | FFX mIRC Ban System | 1.0.0 | [mIRC Addon](Channel-Management/Ban-System/FFX%20Ban%20System-mIRC%20Addon.mrc) |
 
-The Tcl implementation provides the core
-Ban System functionality.
+The Tcl implementation provides the core functionality.
 
-The companion mIRC addon is optional and
-provides a native graphical administration
-interface.
+The optional mIRC addon provides a native graphical administration interface.
 
-##### Project History
+##### Project Revival
 
-The original GlobalBan and ChannelBan scripts were
-created by **rmm**, circa 2002-2003.
+Originally developed in the early 2000s, the scripts were maintained and enhanced by successive contributors.
 
-The GlobalBan script was subsequently modified
-and enhanced by **Desolator**.
-
-Further development and modifications were
-introduced by **FireFoX** from 2005 onwards.
-
-In 2026, George (aka FireFoX) modernized and
-integrated the legacy implementations under
-FFX Projects.
-
-The historical dates and attribution of
-individual features are based on the recollection
-of the project maintainer.
+Rediscovered, revived and modernized in 2026 by George (aka FireFoX) under FFX Projects.
 
 ##### Global Ban Management
 
@@ -201,7 +172,7 @@ of the project maintainer.
 - Global Eggdrop permission flag +M.
 - Hostmask and input validation.
 - Duplicate ban prevention.
-- Global and Channel Ban conflict protection.
+- Exact-mask Global and Channel Ban conflict protection.
 - Bot and staff protection.
 - Broad hostmask protection.
 - Private access denied notifications.
@@ -240,20 +211,23 @@ Combined help command: `!banhelp`
 | WHOIS timeout | 15 seconds |
 | Banlist entries per page | 8 |
 
-##### Credits
+##### Authors & Contributors
 
-| Contributor | Role |
-|---|---|
-| rmm | Original GlobalBan and ChannelBan creator |
-| Desolator | Subsequent GlobalBan contributions |
-| FireFoX | Historical development and modifications |
-| George (aka FireFoX) | Modern 2026 revision |
-| FFX Projects | Project maintenance |
+**Original Creator & Coder:**  
+rmm (circa 2002)
+
+**Historical Developers & Contributors:**  
+Desolator & immortal
+
+**Revision Coder & Current Maintainer:**  
+George (aka FireFoX) — 2026
+
+**Project Maintenance:**  
+FFX Projects
 
 ##### Testing
 
-Live IRC testing was performed on the
-IRCHistory IRC network in December 2026.
+Live IRC testing was performed on the IRCHistory IRC network in December 2026.
 
 | Integration Test | Result |
 |---|---|
@@ -264,11 +238,11 @@ IRCHistory IRC network in December 2026.
 | Combined and Channel help commands | PASS |
 | Permission validation | PASS |
 
-The standalone Global Ban help command was
-verified indirectly through the combined help.
+Global help content was checked through the combined help command; standalone `!gbanhelp` was not separately exercised in the final live sequence.
 
-Compatibility with all IRC networks and
-third-party WHOIS scripts is not guaranteed.
+The standalone Tcl mock suite passed 106 tests with zero failures after the attribution-only header update.
+
+Compatibility with all IRC networks and third-party WHOIS scripts is not guaranteed.
 
 ##### Documentation
 
@@ -280,22 +254,17 @@ third-party WHOIS scripts is not guaranteed.
 
 ##### Source Availability
 
-Both the Eggdrop Tcl implementation and the
-companion mIRC addon are present in this
-repository.
+Both the Eggdrop Tcl implementation and companion mIRC addon are present in this repository.
 
 - [Eggdrop Tcl — bansystem.tcl](Channel-Management/Ban-System/bansystem.tcl)
 - [Companion mIRC Addon](Channel-Management/Ban-System/FFX%20Ban%20System-mIRC%20Addon.mrc)
 - [Complete Project Directory](Channel-Management/Ban-System/)
 
-Public distribution clearance for the historical
-Tcl source code remains subject to clarification.
+Public distribution clearance for the historical Tcl source code remains pending.
 
-Source availability does not constitute a grant
-of redistribution or modification rights.
+Source availability does not constitute a grant of redistribution or modification rights.
 
-See the individual copyright and distribution
-notice for further information.
+See the individual copyright and distribution notice.
 
 ---
 
@@ -306,29 +275,21 @@ notice for further information.
 ![Interface](https://img.shields.io/badge/Interface-Native_Dialog-green)
 ![Status](https://img.shields.io/badge/Status-Basic_Live_Tested-brightgreen)
 
-A native graphical administration addon for
-FFX Ban System v2.0.0.
+A native graphical administration addon for FFX Ban System v2.0.0.
 
-Developed by **George (aka FireFoX)** in 2026
-under FFX Projects.
+Developed by **George (aka FireFoX)** in 2026 under FFX Projects.
 
-The addon provides convenient access to Global
-and Channel Ban operations through a unified
-native mIRC dialog.
+The addon provides convenient access to Global and Channel Ban operations through a unified native mIRC dialog.
 
 ##### Screenshots
 
 | Global Ban Mode | Channel Ban Mode |
 |:---:|:---:|
-| <img src="Channel-Management/Ban-System/screenshots/global-ban-dialog.png" width="420"> | <img src="Channel-Management/Ban-System/screenshots/channel-ban-dialog.png" width="420"> |
+| <img src="Channel-Management/Ban-System/screenshots/global-ban-dialog.png" width="420" alt="Global Ban Dialog"> | <img src="Channel-Management/Ban-System/screenshots/channel-ban-dialog.png" width="420" alt="Channel Ban Dialog"> |
 
-The interface automatically switches between
-Global and Channel scope depending on the
-optional Channel field.
+The interface automatically switches between Global and Channel scope depending on the optional Channel field.
 
-Additional screenshots and context menu
-illustrations are available in the individual
-project documentation.
+Additional screenshots and context menu illustrations are available in the individual project documentation.
 
 ##### Features
 
@@ -374,17 +335,13 @@ project documentation.
 - Access to the configured control channel.
 - Appropriate Eggdrop administrative permissions.
 
-The addon does not replace the Eggdrop Tcl
-implementation and cannot independently
-perform Ban System operations without it.
+The addon does not replace the Eggdrop Tcl implementation and cannot independently perform Ban System operations without it.
 
-The addon is present in this repository,
-but no open-source redistribution license
-is currently granted.
+The addon is present in this repository, but no open-source redistribution license is currently granted.
 
 Basic live integration testing has been completed.
-Not every combination of scope, duration and
-action has been individually verified.
+
+Not every combination of scope, duration and action has been individually verified.
 
 ---
 
@@ -412,16 +369,13 @@ Coming soon.
 |---|---|---|---|
 | [FFX Ban System](Channel-Management/Ban-System/) | rmm | 2026 — FireFoX | Live Tested / Source Present |
 
-Additional modernized legacy scripts will
-be introduced as the collection expands.
+Additional modernized legacy scripts will be introduced as the collection expands.
 
 ---
 
 ## FFX Unified Permission System
 
-FFX Projects uses the native custom user flags
-provided by Eggdrop to manage access to selected
-administrative commands.
+FFX Projects uses native custom user flags provided by Eggdrop to manage access to selected administrative commands.
 
 | Global Flag | Description |
 |---|---|
@@ -433,13 +387,11 @@ The two permission flags are independent.
 
 Each script defines its own required permission.
 
-Permissions are managed through the existing
-Eggdrop user account system.
+Permissions are managed through the existing Eggdrop user account system.
 
 No external account database is required.
 
-Only trusted users should receive administrative
-permission flags.
+Only trusted users should receive administrative permission flags.
 
 ### Current Permission Requirements
 
@@ -449,15 +401,13 @@ permission flags.
 | FFX Ban System | +M |
 | FFX mIRC Ban System | +M through Eggdrop |
 
-The companion mIRC addon does not bypass
-server-side Eggdrop permission validation.
+The companion mIRC addon does not bypass server-side Eggdrop permission validation.
 
 ---
 
 ## IRC Color Standards
 
-FFX Projects scripts use a consistent IRC color
-scheme for command responses where applicable.
+FFX Projects scripts use a consistent IRC color scheme for command responses where applicable.
 
 | Response Type | IRC Color Code | Color |
 |---|---|---|
@@ -467,8 +417,7 @@ scheme for command responses where applicable.
 | Information | 10 | Teal / Cyan |
 | Access Denied | 04 | Red |
 
-Bold formatting is used where appropriate to highlight
-nicknames, channels and important information.
+Bold formatting is used where appropriate to highlight nicknames, channels and important information.
 
 Actual colors may vary depending on the IRC client.
 
@@ -509,34 +458,26 @@ FFX Projects scripts aim to follow these principles:
 | IRC Networks | Script-dependent |
 | IRC Daemons | Script-dependent |
 
-Compatibility information is provided separately
-for each script.
+Compatibility information is provided separately for each script.
 
 ---
 
 ## Installation
 
-Each script includes its own documentation and
-configuration instructions.
+Each script includes its own documentation and configuration instructions.
 
 ### Eggdrop Tcl Scripts
 
-In general:
-
-1. Download the required Tcl script where distribution
-   is authorized.
+1. Download the required Tcl script where distribution is authorized.
 2. Place it in your Eggdrop scripts directory.
 3. Edit its integrated configuration section.
 4. Configure the required user permissions.
 5. Add the source command to eggdrop.conf.
 6. Restart or rehash Eggdrop as documented.
 
-Always read the individual script documentation
-before installation.
+Always read the individual script documentation before installation.
 
 ### mIRC Addons
-
-In general:
 
 1. Obtain the appropriate mIRC addon.
 2. Place it in your mIRC scripts directory.
@@ -546,8 +487,7 @@ In general:
 6. Test the addon in Preview Mode where supported.
 7. Enable Live Mode only when ready.
 
-Companion addons require their corresponding
-Eggdrop scripts to be installed and operational.
+Companion addons require their corresponding Eggdrop scripts to be installed and operational.
 
 ---
 
@@ -564,11 +504,9 @@ Eggdrop scripts to be installed and operational.
 | Pending | Licensing or release approval is pending |
 | Source Present | Source file is present in the repository |
 
-Source availability, testing status and licensing
-status are independent.
+Source availability, testing status and licensing status are independent.
 
-Live testing does not guarantee compatibility
-with every IRC network or Eggdrop configuration.
+Live testing does not guarantee compatibility with every IRC network or Eggdrop configuration.
 
 ### Current Project Status
 
@@ -584,41 +522,31 @@ with every IRC network or Eggdrop configuration.
 
 ## Security
 
-Never publish configured scripts containing real
-passwords, tokens or other sensitive information.
+Never publish configured scripts containing real passwords, tokens or other sensitive information.
 
-Use encrypted IRC connections with certificate
-verification whenever possible.
+Use encrypted IRC connections with certificate verification whenever possible.
 
 Grant bots and users only the permissions they require.
 
-Administrative scripts must be used only by trusted
-and authorized users.
+Administrative scripts must be used only by trusted and authorized users.
 
-Queued IRC mode requests do not necessarily confirm
-that the server has applied the requested changes.
+Queued IRC mode requests do not necessarily confirm that the server has applied the requested changes.
 
-Host bans may affect multiple users sharing
-the same hostname or IP address.
+Host bans may affect multiple users sharing the same hostname or IP address.
 
-Always verify the intended ban scope before
-performing administrative actions.
+Always verify the intended ban scope before performing administrative actions.
 
-Avoid loading legacy scripts with conflicting
-command bindings or incompatible WHOIS handlers.
+Avoid loading legacy scripts with conflicting command bindings or incompatible WHOIS handlers.
 
-Use Preview Mode when testing mIRC administration
-addons and their connection settings.
+Use Preview Mode when testing mIRC administration addons and their connection settings.
 
-Security checks and testing limitations are documented
-individually for each script.
+Security checks and testing limitations are documented individually for each script.
 
 ---
 
 ## Original Authors & Acknowledgments
 
-FFX Projects respects the work of the original
-IRC scripting community.
+FFX Projects respects the work of the original IRC scripting community.
 
 For collaborative and modernized scripts:
 
@@ -629,36 +557,30 @@ For collaborative and modernized scripts:
 - Modifications are documented.
 - Redistribution is subject to applicable permissions.
 
-The modernization of a script does not imply
-ownership of its original source code.
+The modernization of a script does not imply ownership of its original source code.
 
-Historical contributors and collaborators remain
-an important part of IRC history.
+Historical contributors and collaborators remain an important part of IRC history.
 
 ### Contributors & Acknowledgments
 
 | Name | Contribution |
 |---|---|
 | George (aka FireFoX) | Development, modernization, maintenance and mIRC addon development |
-| rmm | Original GlobalBan and ChannelBan creator, circa 2002-2003 |
-| Desolator | Historical GlobalBan contributions and GiveOP acknowledgment |
+| rmm | Original creator and coder of historical scripts, including GlobalBan and ChannelBan (circa 2002) |
+| Desolator & immortal | Historical developers and contributors — FFX Ban System |
+| Desolator | Historical acknowledgment — GiveOP project |
 
-The historical scripts and their original authors
-are recognized in the individual project
-documentation and credits files.
+The historical scripts and their original authors are recognized in the individual project documentation and credits files.
 
-Additional developers and contributors will be
-listed as the collection expands.
+Additional developers and contributors will be listed as the collection expands.
 
 ---
 
 ## Bug Reports & Suggestions
 
-Feedback, compatibility reports and feature
-suggestions are welcome.
+Feedback, compatibility reports and feature suggestions are welcome.
 
-Please never include real credentials, authentication
-tokens or sensitive server information in submitted reports.
+Please never include real credentials, authentication tokens or sensitive server information in submitted reports.
 
 When reporting an issue, include where possible:
 
@@ -676,8 +598,7 @@ When reporting an issue, include where possible:
 
 ## About FFX Projects
 
-FFX Projects is an independent development initiative
-focused on:
+FFX Projects is an independent development initiative focused on:
 
 - IRC technologies.
 - Software development.
@@ -688,8 +609,7 @@ focused on:
 - Web development.
 - Experimental infrastructure.
 
-FFX Projects is responsible for the development,
-modernization and maintenance of this collection.
+FFX Projects is responsible for the development, modernization and maintenance of this collection.
 
 Website: https://ffxprojects.site
 
@@ -697,12 +617,9 @@ Website: https://ffxprojects.site
 
 ## About IRCHistory.eu
 
-IRCHistory.eu is an initiative dedicated to preserving
-the history, technology and community culture of
-Internet Relay Chat.
+IRCHistory.eu is an initiative dedicated to preserving the history, technology and community culture of Internet Relay Chat.
 
-Its purpose is to keep the legacy of IRC alive
-while supporting modern IRC-related development.
+Its purpose is to keep the legacy of IRC alive while supporting modern IRC-related development.
 
 Website: https://irchistory.eu
 
@@ -724,32 +641,23 @@ Website: https://irchistory.eu
 
 ## License
 
-Licensing information is provided individually
-for each script or project.
+Licensing information is provided individually for each script or project.
 
-The FFX XLogin Standard and IRCOp scripts
-are licensed under the MIT License.
+The FFX XLogin Standard and IRCOp scripts are licensed under the MIT License.
 
-The FFX GiveOP & TakeOP project is currently
-pending public distribution clearance.
+The FFX GiveOP & TakeOP project is currently pending public distribution clearance.
 
-The FFX Ban System Tcl implementation and
-companion mIRC addon are present in this repository.
+The FFX Ban System Tcl implementation and companion mIRC addon are present in this repository.
 
-Public distribution clearance for the historical
-FFX Ban System Tcl implementation remains pending.
+Public distribution clearance for the historical FFX Ban System Tcl implementation remains pending.
 
-The availability of source files does not establish
-that all historical copyright permissions have
-been secured.
+The availability of source files does not establish that all historical copyright permissions have been secured.
 
-No open-source license is currently granted
-for the FFX Ban System under its copyright notice.
+No open-source license is currently granted for the FFX Ban System under its copyright notice.
 
 No repository-wide license is implied.
 
-Third-party scripts remain subject to their
-applicable copyright and licensing terms.
+Third-party scripts remain subject to their applicable copyright and licensing terms.
 
 See the individual LICENSE files for details.
 

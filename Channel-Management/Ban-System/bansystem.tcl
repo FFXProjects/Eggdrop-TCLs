@@ -3,11 +3,10 @@
 # FFX Ban System v2.0.0 (release candidate - private testing)
 # Global & Channel Ban Management
 #
-# Revision Coder: George (aka FireFoX) - 2026
-# Original Coder: rmm (circa 2002-2003)
-# GlobalBan Contributors: Desolator, FireFoX
-# ChannelBan Contributor: FireFoX
-# Maintainer: FFX Projects
+# Revision Coder & Current Maintainer: George (aka FireFoX) - 2026
+# Original Creator & Coder: rmm (circa 2002)
+# Historical Developers & Contributors: Desolator & immortal
+# Project Maintenance: FFX Projects
 # Project Website: https://irchistory.eu
 # Developer Site: https://ffxprojects.site
 # Preserving the past, building the future.

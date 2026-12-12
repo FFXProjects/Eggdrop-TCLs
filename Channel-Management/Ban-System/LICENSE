@@ -10,20 +10,20 @@ mIRC Addon Version: 1.0.0
 COPYRIGHT AND ATTRIBUTION
 ------------------------------------------------------------
 
-Original GlobalBan and ChannelBan implementations:
-rmm (circa 2002-2003)
+Original Creator & Coder:
+rmm (circa 2002)
 
-Subsequent GlobalBan contributions:
-Desolator
+Historical Developers & Contributors:
+Desolator & immortal
 
-Historical development and modifications:
-FireFoX (2005 onwards)
-
-Modern revision and companion mIRC addon:
+Revision Coder & Current Maintainer:
 George (aka FireFoX) - 2026
 
-Project maintenance:
+Project Maintenance:
 FFX Projects
+
+Companion mIRC Addon Developer:
+George (aka FireFoX)
 
 All applicable rights remain with their respective
 copyright holders.
@@ -54,11 +54,14 @@ The historical source code and its modern derivative
 implementation are not currently approved by the
 project maintainer for public distribution.
 
-Publication of project documentation does not
-constitute authorization to distribute, reproduce,
-modify or sublicense the underlying source code,
-except where otherwise permitted by applicable law
-or existing valid permissions.
+Publication of project documentation or the presence
+of a source file in a repository does not establish
+that all necessary permissions have been secured.
+
+This notice grants no authorization to distribute,
+reproduce, modify or sublicense the underlying source
+code, except where otherwise permitted by applicable
+law or existing valid permissions.
 
 A formal software license may be introduced once
 the necessary distribution rights have been clarified.

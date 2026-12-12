@@ -22,9 +22,6 @@ George (aka FireFoX) - 2026
 Project Maintenance:
 FFX Projects
 
-Companion mIRC Addon Developer:
-George (aka FireFoX)
-
 All applicable rights remain with their respective
 copyright holders.
 
@@ -33,10 +30,10 @@ LICENSING STATUS
 ------------------------------------------------------------
 
 Public distribution clearance for the historical
-source code is currently pending.
+source code remains pending.
 
 No open-source or public redistribution license
-is granted for FFX Ban System under this notice.
+is granted under this notice.
 
 The modernization of the original scripts does not
 constitute a transfer of ownership or copyright
@@ -50,18 +47,10 @@ copyright holders.
 PUBLIC DISTRIBUTION
 ------------------------------------------------------------
 
-The historical source code and its modern derivative
-implementation are not currently approved by the
-project maintainer for public distribution.
-
-Publication of project documentation or the presence
-of a source file in a repository does not establish
-that all necessary permissions have been secured.
-
-This notice grants no authorization to distribute,
-reproduce, modify or sublicense the underlying source
-code, except where otherwise permitted by applicable
-law or existing valid permissions.
+The availability of source code does not constitute
+authorization to reproduce, modify, redistribute
+or sublicense the software, except where permitted
+by applicable law or existing valid permissions.
 
 A formal software license may be introduced once
 the necessary distribution rights have been clarified.

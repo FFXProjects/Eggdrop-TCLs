@@ -12,7 +12,7 @@
 rmm (circa 2002)
 
 **Historical Developers & Contributors:**  
-Desolator & immortal (aka Erkan)
+Desolator & immortal
 
 **Revision Coder & Current Maintainer:**  
 George (aka FireFoX) — 2026

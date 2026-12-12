@@ -39,8 +39,8 @@ They are not IRC network-wide G-Lines or K-Lines.
 
 | Component | Version | Description |
 |---|---|---|
-| bansystem.tcl | 2.0.0 | Unified Eggdrop Ban Management System |
-| ffx-admin.mrc | 1.0.0 | Native mIRC Ban Management Addon |
+| `bansystem.tcl` | 2.0.0 | Unified Eggdrop Ban Management System |
+| [FFX Ban System-mIRC Addon.mrc](FFX%20Ban%20System-mIRC%20Addon.mrc) | 1.0.0 | Native mIRC Ban Management Addon |
 
 ---
 
@@ -165,7 +165,7 @@ to the evolution of the GlobalBan script.
 
 ## Installation — Eggdrop
 
-1. Obtain the authorized copy of bansystem.tcl.
+1. Obtain the authorized copy of `bansystem.tcl`.
 2. Place the file in your Eggdrop scripts directory.
 3. Review the integrated configuration.
 4. Back up your existing configuration and banlists.
@@ -190,7 +190,7 @@ with FFX Ban System.
 
 ## Configuration
 
-The configuration is located directly inside bansystem.tcl.
+The configuration is located directly inside `bansystem.tcl`.
 
 | Setting | Default | Description |
 |---|---|---|
@@ -253,37 +253,37 @@ Unauthorized access is reported through a private NOTICE:
 
 | Command | Description |
 |---|---|
-| !agban | Temporary global host ban |
-| !pgban | Permanent global host ban |
-| !anban | Temporary global nickname ban |
-| !pnban | Permanent global nickname ban |
-| !aguban | Remove a global ban |
-| !gbanlist | Display global banlist |
-| !gbansearch | Search global banlist |
-| !banreason | Display global ban information |
-| !gbanhelp | Global Ban command help |
+| `!agban` | Temporary global host ban |
+| `!pgban` | Permanent global host ban |
+| `!anban` | Temporary global nickname ban |
+| `!pnban` | Permanent global nickname ban |
+| `!aguban` | Remove a global ban |
+| `!gbanlist` | Display global banlist |
+| `!gbansearch` | Search global banlist |
+| `!banreason` | Display global ban information |
+| `!gbanhelp` | Global Ban command help |
 
 ### Channel Ban Commands
 
 | Command | Description |
 |---|---|
-| !acban | Temporary channel host ban |
-| !pcban | Permanent channel host ban |
-| !cnban | Temporary channel nickname ban |
-| !pcnban | Permanent channel nickname ban |
-| !acuban | Remove a channel ban |
-| !cbanlist | Display channel banlist |
-| !cbansearch | Search channel banlist |
-| !cbanreason | Display channel ban information |
-| !cbanhelp | Channel Ban command help |
+| `!acban` | Temporary channel host ban |
+| `!pcban` | Permanent channel host ban |
+| `!cnban` | Temporary channel nickname ban |
+| `!pcnban` | Permanent channel nickname ban |
+| `!acuban` | Remove a channel ban |
+| `!cbanlist` | Display channel banlist |
+| `!cbansearch` | Search channel banlist |
+| `!cbanreason` | Display channel ban information |
+| `!cbanhelp` | Channel Ban command help |
 
 ### General Commands
 
 | Command | Description |
 |---|---|
-| !banhelp | Display Global and Channel Ban commands |
+| `!banhelp` | Display Global and Channel Ban commands |
 
-Total available commands: 19.
+**Total available commands: 19.**
 
 ---
 
@@ -356,11 +356,9 @@ Total available commands: 19.
 | 7d | 7 days |
 | 30d | 30 days |
 
-Default Global Ban duration: 24 hours.
-
-Default Channel Ban duration: 4 hours.
-
-Maximum temporary ban duration: 30 days by default.
+- **Default Global Ban duration:** 24 hours.
+- **Default Channel Ban duration:** 4 hours.
+- **Maximum temporary ban duration:** 30 days by default.
 
 Permanent bans are created through their dedicated
 permanent ban commands.
@@ -389,7 +387,7 @@ across different scopes.
 
 ## Manual Channel Ban Removal
 
-The !acuban command can also remove an exact traditional
+The `!acuban` command can also remove an exact traditional
 hostmask observed in the IRC channel banlist, even when
 the ban is not stored internally by Eggdrop.
 
@@ -414,18 +412,31 @@ channel bans, not global bans or manually applied modes.
 
 ## FFX mIRC Ban System v1.0.0
 
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/Platform-mIRC-orange)
+![Interface](https://img.shields.io/badge/Interface-Native_Dialog-green)
+
 The companion addon provides a unified native mIRC dialog
 for managing Global and Channel Bans.
 
+Developed by **George (aka FireFoX)** under FFX Projects.
+
+### Addon File
+
+**FFX Ban System-mIRC Addon.mrc**
+
+[View or download the mIRC addon](FFX%20Ban%20System-mIRC%20Addon.mrc)
+
 ### Installation
 
-1. Obtain the authorized copy of ffx-admin.mrc.
+1. Obtain the authorized copy of
+   `FFX Ban System-mIRC Addon.mrc`.
 2. Place it in your mIRC scripts directory.
 3. Unload any previous version of the addon.
 4. Load the new version:
 
 ```mirc
-/load -rs ffx-admin.mrc
+/load -rs "FFX Ban System-mIRC Addon.mrc"
 ```
 
 5. Connect to the intended IRC network.
@@ -478,12 +489,12 @@ of the administrative action.
 
 | Action | Global Scope | Channel Scope |
 |---|---|---|
-| Temporary Host Ban | !agban | !acban |
-| Permanent Host Ban | !pgban | !pcban |
-| Temporary Nickname Ban | !anban | !cnban |
-| Permanent Nickname Ban | !pnban | !pcnban |
-| Remove Ban | !aguban | !acuban |
-| Show Banlist | !gbanlist | !cbanlist |
+| Temporary Host Ban | `!agban` | `!acban` |
+| Permanent Host Ban | `!pgban` | `!pcban` |
+| Temporary Nickname Ban | `!anban` | `!cnban` |
+| Permanent Nickname Ban | `!pnban` | `!pcnban` |
+| Remove Ban | `!aguban` | `!acuban` |
+| Show Banlist | `!gbanlist` | `!cbanlist` |
 
 An empty Channel field selects Global scope.
 
@@ -491,8 +502,8 @@ A populated Channel field selects Channel scope.
 
 An invalid channel does not fall back to Global scope.
 
-The default duration option sends 24 hours for Global
-Bans or 4 hours for Channel Bans explicitly.
+The default duration option uses 24 hours for Global
+Bans or 4 hours for Channel Bans.
 
 ---
 
@@ -560,7 +571,7 @@ Live Mode should only be used by authorized administrators.
 | Warning | 07 |
 | Information | 10 |
 
-All server-side responses use the [BanSystem] prefix.
+All server-side responses use the `[BanSystem]` prefix.
 
 Technical enforcement information is recorded in
 the Eggdrop partyline rather than displayed as
@@ -572,9 +583,14 @@ unnecessary public messages.
 
 ### Eggdrop Tcl Mock Testing
 
-106 successful tests with zero failures.
+Reported development test results:
 
-Test coverage includes:
+| Result | Count |
+|---|---|
+| Passed | 106 |
+| Failed | 0 |
+
+Reported test coverage includes:
 
 - Global Ban regression.
 - Channel Ban functionality.
@@ -604,12 +620,37 @@ Successful live tests include:
 - Manual channel ban removal.
 - Private permission denial.
 
+### Integration Test Results
+
+| Test | Result |
+|---|---|
+| Global and Channel Conflict Protection | PASS |
+| Channel Ban Information and Search | PASS |
+| Manual Channel Ban Removal | PASS |
+| Global Ban Regression | PASS |
+| Combined and Channel Help Commands | PASS |
+| Permission Validation | PASS |
+
+The standalone Global Ban help command was verified
+indirectly through the combined help command.
+
 ### mIRC Integration Testing
 
 Live Channel Ban and Unban operations were confirmed.
 
 The unified dialog and its buttons were also exercised
 in the real mIRC environment.
+
+| Functionality | Status |
+|---|---|
+| Native mIRC Dialog | Tested |
+| Global Ban Management | Tested |
+| Channel Host Ban | Live Tested |
+| Native MODE +b | Live Tested |
+| Automatic KICK | Live Tested |
+| Channel Unban | Live Tested |
+| Native MODE -b | Live Tested |
+| Unified Dialog Buttons | Tested |
 
 Not every combination of scope, duration and addon
 action has been individually documented or verified.
@@ -635,6 +676,17 @@ all IRC network configurations is not guaranteed.
 
 ---
 
+## Project Documentation
+
+| Document | Description |
+|---|---|
+| [README.md](README.md) | Project overview and documentation |
+| [CHANGELOG.md](CHANGELOG.md) | Version history and development changes |
+| [CREDITS.md](CREDITS.md) | Historical contributors and acknowledgments |
+| [LICENSE](LICENSE) | Copyright and distribution notice |
+
+---
+
 ## Credits
 
 | Contributor | Role |
@@ -645,7 +697,7 @@ all IRC network configurations is not guaranteed.
 | George (aka FireFoX) | Modern revision and mIRC addon development |
 | FFX Projects | Project maintenance |
 
-See CREDITS.md for further information.
+See [CREDITS.md](CREDITS.md) for further information.
 
 ---
 
@@ -654,19 +706,24 @@ See CREDITS.md for further information.
 The historical scripts contain contributions from
 multiple developers.
 
-Public distribution clearance is currently pending.
+Public distribution clearance for the historical
+Tcl code is currently pending.
 
-No public redistribution license is granted at this stage.
+The companion mIRC addon is available for viewing
+through this repository.
 
-See LICENSE for licensing information.
+No open-source or public redistribution license
+is granted under the current copyright notice.
+
+See [LICENSE](LICENSE) for licensing information.
 
 ---
 
 ## Official Websites
 
-- Project Website: https://irchistory.eu
-- Developer Website: https://ffxprojects.site
-- GitHub: https://github.com/FFXProjects
+- Project Website: [IRCHistory.eu](https://irchistory.eu)
+- Developer Website: [FFX Projects](https://ffxprojects.site)
+- GitHub: [FFX Projects](https://github.com/FFXProjects)
 
 ---
 
@@ -675,4 +732,3 @@ See LICENSE for licensing information.
 *Preserving the past, building the future.*
 
 *Where it all begun... IRC is still here.*
-
